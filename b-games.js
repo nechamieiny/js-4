@@ -91,3 +91,40 @@ showLesson(ALL_LESSONS);
 
 console.log("מספר המשחקים בקטלוג:", catalog.length);
 
+// ב/3
+
+// מספר הרווחים להזחה ב-JSON
+const JSON_INDENT = 2;
+
+// המרת הקטלוג למחרוזת JSON
+const catalogJSON = JSON.stringify(catalog, null, JSON_INDENT);
+
+console.log("הקטלוג כ-JSON:");
+console.log(catalogJSON);
+
+// המרת מחרוזת JSON בחזרה למערך
+const parsedCatalog = JSON.parse(catalogJSON);
+
+// הצגת שם המשחק הראשון
+console.log(parsedCatalog[0].title);
+
+// הצגת סוג הנתון של תאריך ההוספה
+console.log(typeof parsedCatalog[0].addedAt);
+
+// התאריך הופך למחרוזת בתהליך ההמרה ל-JSON.
+
+// המתודות של המחלקה לא נשמרות בתהליך ההמרה ל-JSON,
+// ולכן הקריאה הבאה לא תעבוד:
+// console.log(parsedCatalog[0].describe());
+
+// יצירת אובייקט חדש באמצעות המחלקה GameInfo
+const restoredGame = new GameInfo(
+    parsedCatalog[0].title,
+    parsedCatalog[0].emoji,
+    parsedCatalog[0].lesson,
+    parsedCatalog[0].link
+);
+
+// הצגת תיאור המשחק
+console.log(restoredGame.describe());
+
