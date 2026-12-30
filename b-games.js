@@ -32,3 +32,62 @@ class GameInfo {
         `;
     }
 }
+
+
+
+ // ב
+const catalog = [
+    new GameInfo("משחק ניחושים", "🔢", 1, "https://nechamieiny.github.io/js-1/part-c.html"),
+    new GameInfo("משחק ניחושים משודרג", "🔟", 1, "https://nechamieiny.github.io/js-1/part-d.html"),
+    new GameInfo("איש תלוי", "🔤", 3, "https://nechamieiny.github.io/js-3/"),
+    new GameInfo("איש תלוי משודרג", "🔠", 3, "https://nechamieiny.github.io/js-3-2/")
+];
+
+function fromLesson(list, lesson) {
+    const result = [];
+
+    for (const game of list) {
+        if (game.isFromLesson(lesson)) {
+            result.push(game);
+        }
+    }
+
+    return result;
+}
+
+const ALL_LESSONS = 0;
+
+function render(list, selected) {
+    document.body.innerHTML = `
+        <h1>המשחקים שלי</h1>
+        <p class="subtitle">כל המשחקים שבניתי במהלך הקורס</p>
+
+        <div class="filters">
+            <button class="${selected === ALL_LESSONS ? "active" : ""}"
+                onclick="showLesson(0)">הכול</button>
+
+            <button class="${selected === 1 ? "active" : ""}"
+                onclick="showLesson(1)">שיעור 1</button>
+
+            <button class="${selected === 3 ? "active" : ""}"
+                onclick="showLesson(3)">שיעור 3</button>
+        </div>
+
+        <div class="games">
+            ${list.map(game => game.card()).join("")}
+        </div>
+    `;
+}
+
+function showLesson(n) {
+    if (n === ALL_LESSONS) {
+        render(catalog, ALL_LESSONS);
+    } else {
+        render(fromLesson(catalog, n), n);
+    }
+}
+
+showLesson(ALL_LESSONS);
+
+console.log("מספר המשחקים בקטלוג:", catalog.length);
+
