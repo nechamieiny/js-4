@@ -33,3 +33,19 @@ const upgraded = withTitle(hangman, "איש תלוי משודרג");
 console.log(upgraded.describe());
 console.log(hangman.describe());
 console.log(upgraded === hangman);
+// א/3
+
+function printDetails(obj) {
+    let count = 0;
+
+    for (const key of Object.keys(obj)) {
+        if (typeof obj[key] !== "function") {
+            console.log(key + ": " + obj[key]);
+            count++;
+        }
+    }
+
+    console.log("Number of properties: " + count);
+}
+
+printDetails(hangman);
