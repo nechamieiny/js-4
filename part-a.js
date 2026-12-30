@@ -49,3 +49,33 @@ function printDetails(obj) {
 }
 
 printDetails(hangman);
+// א/4
+
+const LONG_MINUTES = 35;
+
+const games = [
+    { title: "משחק ניחושים", lesson: 1, minutes: 35 },
+    { title: "משחק ניחושים משודרג", lesson: 1, minutes: 25 },
+    { title: "איש תלוי", lesson: 3, minutes: 40 },
+    { title: "איש תלוי משודרג", lesson: 3, minutes: 30 }
+];
+
+let totalMinutes = 0;
+let longestGame = games[0];
+let longGamesCount = 0;
+
+for (const game of games) {
+    totalMinutes += game.minutes;
+
+    if (game.minutes > longestGame.minutes) {
+        longestGame = game;
+    }
+
+    if (game.minutes >= LONG_MINUTES) {
+        longGamesCount++;
+    }
+}
+
+console.log(totalMinutes);
+console.log(longestGame.title);
+console.log(longGamesCount);
